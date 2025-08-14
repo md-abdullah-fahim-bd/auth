@@ -173,6 +173,20 @@
             filter: grayscale(1);
         }
     </style>
+    <!-- Add inside your index.html <head> -->
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script src="https://cdn.jsdelivr.net/npm/jwt-decode/build/jwt-decode.min.js"></script>
+
+<script>
+function handleCredentialResponse(response) {
+    const data = jwt_decode(response.credential);
+    localStorage.setItem("user", JSON.stringify({
+        name: data.name,
+        picture: data.picture
+    }));
+    window.location.href = "home.html";
+}
+</script>
 </head>
 <body class="min-h-screen flex items-center justify-center p-4">
     <!-- Error/Success Messages -->
@@ -956,5 +970,11 @@
             }
         });
     </script>
+    <!-- Add in index.html body where you want login -->
+<div id="g_id_onload"
+     data-client_id="YOUR_GOOGLE_CLIENT_ID"
+     data-callback="handleCredentialResponse">
+</div>
+<div class="g_id_signin" data-type="standard"></div>
 </body>
 </html>
