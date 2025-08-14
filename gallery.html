@@ -6,6 +6,12 @@
     <title data-en="Photo Gallery - Abdullah Fahim" data-bn="ছবি গ্যালারি - আব্দুল্লাহ ফাহিম">Photo Gallery - Abdullah Fahim</title>
     <link rel="manifest" href="/manifest.json">
     <link rel="icon" href="https://i.ibb.co.com/4RwDKSd1/A-removebg-preview.png" type="image/png">
+    <div style="display:flex;align-items:center;gap:10px;position:absolute;right:20px;top:20px;">
+    <span id="userName" style="font-weight:bold;"></span>
+    <img id="userPic" src="" style="width:40px;height:40px;border-radius:50%;">
+    <button onclick="signOut()" style="padding:5px 10px;">Sign Out</button>
+</div>
+
     <style>
         /* Import base styles from index.html */
         :root {
@@ -711,5 +717,20 @@
             });
         });
     </script>
+                        <script>
+document.addEventListener("DOMContentLoaded", function() {
+    const user = JSON.parse(localStorage.getItem("user"));
+    if (!user) {
+        window.location.href = "index.html";
+        return;
+    }
+    document.getElementById("userName").textContent = `Welcome, ${user.name}`;
+    document.getElementById("userPic").src = user.picture;
+});
+function signOut() {
+    localStorage.removeItem("user");
+    window.location.href = "index.html";
+}
+</script>
 </body>
 </html>
